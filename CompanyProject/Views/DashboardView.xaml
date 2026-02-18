@@ -1,0 +1,66 @@
+<UserControl x:Class="Presentation.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Presentation.Views"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Border Style="{StaticResource CardStyle}" Width="600">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Header -->
+            <StackPanel Grid.Row="0" Margin="0,0,0,30">
+                <TextBlock Text="Dashboard" Style="{StaticResource HeaderStyle}" HorizontalAlignment="Center"/>
+                <TextBlock Text="Manage your company users and financial accounts." 
+                           Style="{StaticResource LabelStyle}" 
+                           HorizontalAlignment="Center" 
+                           Margin="0,-15,0,0"/>
+            </StackPanel>
+
+            <!-- Main Actions -->
+            <UniformGrid Grid.Row="1" Columns="2" Rows="2">
+                <Button Command="{Binding CreateAccountCommand}" Style="{StaticResource SecondaryButtonStyle}" Margin="10" Padding="15">
+                    <StackPanel>
+                        <TextBlock Text="💰" FontSize="30" HorizontalAlignment="Center" Margin="0,0,0,5"/>
+                        <TextBlock Text="Create Account" FontWeight="SemiBold"/>
+                    </StackPanel>
+                </Button>
+
+                <Button Command="{Binding CreateUserCommand}" Style="{StaticResource SecondaryButtonStyle}" Margin="10" Padding="15">
+                    <StackPanel>
+                        <TextBlock Text="➕�" FontSize="30" HorizontalAlignment="Center" Margin="0,0,0,5"/>
+                        <TextBlock Text="Create User" FontWeight="SemiBold"/>
+                    </StackPanel>
+                </Button>
+
+                <Button Command="{Binding LoadAccountCommand}" Style="{StaticResource SecondaryButtonStyle}" Margin="10" Padding="15">
+                    <StackPanel>
+                        <TextBlock Text="�" FontSize="30" HorizontalAlignment="Center" Margin="0,0,0,5"/>
+                        <TextBlock Text="Load Account" FontWeight="SemiBold"/>
+                    </StackPanel>
+                </Button>
+
+                <Button Command="{Binding LoadUserCommand}" Style="{StaticResource SecondaryButtonStyle}" Margin="10" Padding="15">
+                    <StackPanel>
+                        <TextBlock Text="👥" FontSize="30" HorizontalAlignment="Center" Margin="0,0,0,5"/>
+                        <TextBlock Text="Load User" FontWeight="SemiBold"/>
+                    </StackPanel>
+                </Button>
+            </UniformGrid>
+
+            <!-- Footer / Danger Zone -->
+            <Button Grid.Row="2" 
+                    Content="Close Company" 
+                    Command="{Binding CloseCompanyCommand}" 
+                    Style="{StaticResource DangerButtonStyle}" 
+                    HorizontalAlignment="Stretch" 
+                    Margin="10,30,10,0"/>
+        </Grid>
+    </Border>
+</UserControl>
